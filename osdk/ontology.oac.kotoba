@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-6611-cryptoexchange
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.cryptoexchangeisic6611.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-6611-cryptoexchange")
+  (:iri-base "https://itonami.cloud/ns/cryptoexchange-isic-6611#")
+
+  (class :cryptoexchange-isic-6611/LedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:cryptoexchange-isic-6611/DomainGovernedArtifact])
+    (:primary-key :cryptoexchange-isic-6611/entryId)
+    (:required [:cryptoexchange-isic-6611/entryId :cryptoexchange-isic-6611/assetCode :cryptoexchange-isic-6611/quantity :cryptoexchange-isic-6611/balanceAfter :cryptoexchange-isic-6611/recordedAt])
+    (:invariant "Per-asset attested reserves must be greater than or equal to customer liabilities; human approval cannot override a HARD violation.")
+    (:meaning "Hard invariant enforced by the solvency kernel"))
+
+  (class :cryptoexchange-isic-6611/OrderBook
+    (:extends [:kotoba/Resource])
+    (:implements [:cryptoexchange-isic-6611/DomainGovernedArtifact])
+    (:primary-key :cryptoexchange-isic-6611/bookId)
+    (:required [:cryptoexchange-isic-6611/bookId :cryptoexchange-isic-6611/basePair :cryptoexchange-isic-6611/bestBid :cryptoexchange-isic-6611/bestAsk :cryptoexchange-isic-6611/spreadBps :cryptoexchange-isic-6611/lastUpdated :cryptoexchange-isic-6611/entryId :cryptoexchange-isic-6611/phaseId])
+    (:invariant "Total asset supply must remain constant across all ledger entries; no negative balances by construction.")
+    (:meaning "Safety kernel ensuring no value creation or destruction"))
+
+  (class :cryptoexchange-isic-6611/CustodyVault
+    (:extends [:kotoba/Resource])
+    (:implements [:cryptoexchange-isic-6611/DomainGovernedArtifact])
+    (:primary-key :cryptoexchange-isic-6611/vaultId)
+    (:required [:cryptoexchange-isic-6611/vaultId :cryptoexchange-isic-6611/assetCode :cryptoexchange-isic-6611/totalHeld :cryptoexchange-isic-6611/isFullReserve :cryptoexchange-isic-6611/lastAuditAt])
+    (:invariant "All custody operations require dual-control adjustment and are rejected if the vault is not in full-reserve status.")
+    (:meaning "Fail-closed custody enforcement layer"))
+
+  (class :cryptoexchange-isic-6611/SolvencySnapshot
+    (:extends [:kotoba/Resource])
+    (:implements [:cryptoexchange-isic-6611/DomainGovernedArtifact])
+    (:primary-key :cryptoexchange-isic-6611/snapshotId)
+    (:required [:cryptoexchange-isic-6611/snapshotId :cryptoexchange-isic-6611/assetCode :cryptoexchange-isic-6611/reserveQuantity :cryptoexchange-isic-6611/liabilityQuantity :cryptoexchange-isic-6611/isSolvent :cryptoexchange-isic-6611/evaluatedAt :cryptoexchange-isic-6611/vaultId])
+    (:invariant "Price-time priority with maker price rule and reject-taker self-trade prevention; no ambiguous order resolution.")
+    (:meaning "Deterministic conflict resolution for matching"))
+
+  (class :cryptoexchange-isic-6611/AttestationRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:cryptoexchange-isic-6611/DomainGovernedArtifact])
+    (:primary-key :cryptoexchange-isic-6611/attestId)
+    (:required [:cryptoexchange-isic-6611/attestId :cryptoexchange-isic-6611/merkleRoot :cryptoexchange-isic-6611/inclusionProof :cryptoexchange-isic-6611/isVerified :cryptoexchange-isic-6611/publishedAt :cryptoexchange-isic-6611/snapshotId :cryptoexchange-isic-6611/vaultId])
+    (:invariant "All attestations must be judged by the solvency kernel and pinned to a cross-runtime root before publication.")
+    (:meaning "Merkle-sum proof-of-reserve and proof-of-liability"))
+
+  (class :cryptoexchange-isic-6611/GovernancePhase
+    (:extends [:kotoba/Resource])
+    (:implements [:cryptoexchange-isic-6611/DomainGovernedArtifact])
+    (:primary-key :cryptoexchange-isic-6611/phaseId)
+    (:required [:cryptoexchange-isic-6611/phaseId :cryptoexchange-isic-6611/phaseName :cryptoexchange-isic-6611/isActive :cryptoexchange-isic-6611/enteredAt :cryptoexchange-isic-6611/exitedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Lifecycle phase of the exchange governed by the cryptoexchange.governor keyword façade with fail-closed invariants."))
+
+  (relation :cryptoexchange-isic-6611/ledgerEntryForOrderBook
+    (:from :cryptoexchange-isic-6611/LedgerEntry)
+    (:to :cryptoexchange-isic-6611/OrderBook)
+    (:foreign-key :cryptoexchange-isic-6611/entryId))
+
+  (relation :cryptoexchange-isic-6611/custodyVaultHeldBySolvency
+    (:from :cryptoexchange-isic-6611/CustodyVault)
+    (:to :cryptoexchange-isic-6611/SolvencySnapshot)
+    (:foreign-key :cryptoexchange-isic-6611/vaultId))
+
+  (relation :cryptoexchange-isic-6611/solvencySnapshotAttestedBy
+    (:from :cryptoexchange-isic-6611/SolvencySnapshot)
+    (:to :cryptoexchange-isic-6611/AttestationRecord)
+    (:foreign-key :cryptoexchange-isic-6611/snapshotId))
+
+  (relation :cryptoexchange-isic-6611/governancePhaseGovernsOrderBook
+    (:from :cryptoexchange-isic-6611/GovernancePhase)
+    (:to :cryptoexchange-isic-6611/OrderBook)
+    (:foreign-key :cryptoexchange-isic-6611/phaseId))
+
+  (relation :cryptoexchange-isic-6611/custodyVaultAuditedByAttestation
+    (:from :cryptoexchange-isic-6611/CustodyVault)
+    (:to :cryptoexchange-isic-6611/AttestationRecord)
+    (:foreign-key :cryptoexchange-isic-6611/vaultId))
+
+  (action :cryptoexchange-isic-6611/append-ledger-entry
+    (:target :cryptoexchange-isic-6611/LedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends a new event-sourced entry to the ledger with dual-control adjustment and negative-balance prevention."))
+
+  (action :cryptoexchange-isic-6611/evaluate-solvency-kernel
+    (:target :cryptoexchange-isic-6611/SolvencySnapshot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs the integer-coded fail-closed solvency kernel to produce a new solvency snapshot for an asset."))
+
+  (action :cryptoexchange-isic-6611/publish-attestation
+    (:target :cryptoexchange-isic-6611/AttestationRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publishes a Merkle-sum PoR+PoL attestation with user inclusion proofs to the cross-runtime pinned root."))
+
+  (action :cryptoexchange-isic-6611/transition-governance-phase
+    (:target :cryptoexchange-isic-6611/GovernancePhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Advances or rolls back the exchange governance phase under the governor façade with invariant checks."))
+
+  (action :cryptoexchange-isic-6611/audit-custody-vault
+    (:target :cryptoexchange-isic-6611/CustodyVault)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Triggers a full-reserve audit of the custody vault and updates the lastAuditAt timestamp."))
+
+)
