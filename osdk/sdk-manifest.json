@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-661-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic6611Crypto",
+  "ontologySha256": "66d86f0a5348a4d596d03e46d761a16ad522e1d9ee675e367caa49c22ddde923",
+  "ontologyMetadataSha256": "6611246e5c018afff06a5c48d022fb98de10b0b4c13576baf6a8d2212b9ebcfb",
+  "sdkTreeSha256": "fe9223cb178b9d08db678aed89da07a92776ea40335339b106c469ea7738e3b5",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "72daf920eda42cee769da70bc155e73cbbacd91a47e68f14f2b3f218e5089281"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "8999f1fb24f80fbd04daf35f62fd59f109f56bd87235a6d06ddb5a952ca96a5b"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "4fd314f0fe88d22983b91409bda66d6388b8571922f4819378b1f1b282c8e5ed"
+    },
+    {
+      "path": "sdk/ontology/actions/appendLedgerEntry.ts",
+      "sha256": "79cd07a594acd4c74ce782099b4299ace59c5f9ac9fbdda12b74addbf82bdc9c"
+    },
+    {
+      "path": "sdk/ontology/actions/auditCustodyVault.ts",
+      "sha256": "bf20d9e79bb3bd7cb33a0cf1f798c9c4889970cc34233f1c51f1714a21473d82"
+    },
+    {
+      "path": "sdk/ontology/actions/evaluateSolvencyKernel.ts",
+      "sha256": "8fc8cea41b798629e5d1cdf2b41aa989cd9b7f011a8e54bc9313ccf63afcfdc9"
+    },
+    {
+      "path": "sdk/ontology/actions/publishAttestation.ts",
+      "sha256": "5ec4c60ed25bae33c11036e2f0d114b381bac552faeffcbe41f5cafb4dd37865"
+    },
+    {
+      "path": "sdk/ontology/actions/transitionGovernancePhase.ts",
+      "sha256": "ed2159bcff0bce4d22f8b495b1e01501cf4d04a371a13f040e1156cad8ce7c35"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "e56d963c75c7f2be0de6fb00c7263d5383c4bedb9a0ab4da6618beb5720fee04"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "960910c4db8bd590a75d45e806819523de6013302a90718b89111fa35c701b13"
+    },
+    {
+      "path": "sdk/ontology/objects/AttestationRecord.ts",
+      "sha256": "956a693a071ebd1a0e1f776ba5068bba78c602a818f0445abfb245f43a207f83"
+    },
+    {
+      "path": "sdk/ontology/objects/CustodyVault.ts",
+      "sha256": "bc197fabad4c4dfb2a08d77680e86420e4963a2de9d7e2425f9274d4ca3b6ee1"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernancePhase.ts",
+      "sha256": "1e1160fabd7c2b3d82d40d549b07c530c5b19b030ebf6e7ad5544f7e4430684d"
+    },
+    {
+      "path": "sdk/ontology/objects/LedgerEntry.ts",
+      "sha256": "ca945c8fcc9a63969c2179d683a083318ca1d1966a5989aa90895d8686915871"
+    },
+    {
+      "path": "sdk/ontology/objects/OrderBook.ts",
+      "sha256": "e481586b4062c5b1a2d96a2de651785e435880ee735bae5d98f9fa8eacd114ad"
+    },
+    {
+      "path": "sdk/ontology/objects/SolvencySnapshot.ts",
+      "sha256": "047350ff2faaf3613477dc14c452a85ed7d0b6983f65fd6fd2c36cbf717969c8"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
