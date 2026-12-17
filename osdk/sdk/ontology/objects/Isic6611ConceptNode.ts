@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { LedgerEntry } from './LedgerEntry.js';
-import type { GovernancePhase } from './GovernancePhase.js';
+import type { Isic6611SchemeEntry } from './Isic6611SchemeEntry.js';
+import type { Isic6611CrosswalkEdge } from './Isic6611CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,53 +16,54 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace OrderBook {
+export namespace Isic6611ConceptNode {
   export type PropertyKeys =
-    | 'basePair'
-    | 'bestAsk'
-    | 'bestBid'
-    | 'bookId'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entryId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastUpdated'
-    | 'phaseId'
-    | 'spreadBps'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governancePhases: $SingleLinkAccessor<GovernancePhase>;
-    readonly ledgerEntries: $SingleLinkAccessor<LedgerEntry>;
+    readonly crosswalkEdges: Isic6611CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic6611SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BasePair'
+     *   display name: 'CanonicalLabel'
      */
-    readonly basePair: $PropType['string'] | undefined;
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BestAsk'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly bestAsk: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BestBid'
+     *   display name: 'ClassificationCode'
      */
-    readonly bestBid: $PropType['double'] | undefined;
+    readonly classificationCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BookId'
+     *   display name: 'ConceptNodeId'
      */
-    readonly bookId: $PropType['string'];
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -78,12 +79,6 @@ export namespace OrderBook {
     /**
      *   property status: active
      *
-     *   display name: 'EntryId'
-     */
-    readonly entryId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -96,21 +91,33 @@ export namespace OrderBook {
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'HierarchyDepth'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly phaseId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SpreadBps'
+     *   display name: 'ParentConceptCode'
      */
-    readonly spreadBps: $PropType['double'] | undefined;
+    readonly parentConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -126,35 +133,35 @@ export namespace OrderBook {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<OrderBook, OrderBook.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic6611ConceptNode, Isic6611ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OrderBook.Props = keyof OrderBook.Props,
-  > = $Osdk.Instance<OrderBook, OPTIONS, K>;
+    K extends keyof Isic6611ConceptNode.Props = keyof Isic6611ConceptNode.Props,
+  > = $Osdk.Instance<Isic6611ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OrderBook.Props = keyof OrderBook.Props,
+    K extends keyof Isic6611ConceptNode.Props = keyof Isic6611ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface OrderBook extends $ObjectTypeDefinition {
+export interface Isic6611ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'OrderBook';
-  primaryKeyApiName: 'bookId';
+  apiName: 'Isic6611ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: OrderBook.ObjectSet;
-    props: OrderBook.Props;
-    linksType: OrderBook.Links;
-    strictProps: OrderBook.StrictProps;
-    requiredProps: 'bookId';
-    apiName: 'OrderBook';
-    description: 'Deterministic price-time matching order book for a single trading pair with maker price rule and self-trade prevention.';
-    displayName: 'Order Book';
+    objectSet: Isic6611ConceptNode.ObjectSet;
+    props: Isic6611ConceptNode.Props;
+    linksType: Isic6611ConceptNode.Links;
+    strictProps: Isic6611ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Isic6611ConceptNode';
+    description: 'Deterministic classification node implementing oac.SangyoKeizaiBunrui.';
+    displayName: 'ISIC-6611 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -162,43 +169,43 @@ export interface OrderBook extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governancePhases: $ObjectMetadata.Link<GovernancePhase, false>;
-      ledgerEntries: $ObjectMetadata.Link<LedgerEntry, false>;
+      crosswalkEdges: $ObjectMetadata.Link<Isic6611CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic6611SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'bookId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BasePair'
+       *   display name: 'CanonicalLabel'
        */
-      basePair: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BestAsk'
+       *   display name: 'CanonicalTargetId'
        */
-      bestAsk: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BestBid'
+       *   display name: 'ClassificationCode'
        */
-      bestBid: $PropertyDef<'double', 'nullable', 'single'>;
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BookId'
+       *   display name: 'ConceptNodeId'
        */
-      bookId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -214,12 +221,6 @@ export interface OrderBook extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntryId'
-       */
-      entryId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -232,21 +233,33 @@ export interface OrderBook extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'HierarchyDepth'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseId'
+       *   display name: 'OntologyVerificationState'
        */
-      phaseId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SpreadBps'
+       *   display name: 'ParentConceptCode'
        */
-      spreadBps: $PropertyDef<'double', 'nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -260,21 +273,21 @@ export interface OrderBook extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.OrderBook';
+    rid: 'ri.Isic6611ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'bookId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const OrderBook = {
+export const Isic6611ConceptNode = {
   type: 'object',
-  apiName: 'OrderBook',
+  apiName: 'Isic6611ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'bookId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.OrderBook',
+    rid: 'ri.Isic6611ConceptNode',
   },
-} satisfies OrderBook & { internalDoNotUseMetadata: { rid: string } } as OrderBook;
+} satisfies Isic6611ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Isic6611ConceptNode;
