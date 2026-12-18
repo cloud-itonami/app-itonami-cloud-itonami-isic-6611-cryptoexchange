@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SolvencySnapshot } from './SolvencySnapshot.js';
-import type { CustodyVault } from './CustodyVault.js';
+import type { Isic6611ConceptNode } from './Isic6611ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,40 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace AttestationRecord {
+export namespace Isic6611CrosswalkEdge {
   export type PropertyKeys =
-    | 'attestId'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'inclusionProof'
-    | 'isVerified'
-    | 'merkleRoot'
-    | 'publishedAt'
-    | 'snapshotId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'vaultId';
+    | 'validationDigest';
 
   export interface Links {
-    readonly custodyVaults: $SingleLinkAccessor<CustodyVault>;
-    readonly solvencySnapshots: $SingleLinkAccessor<SolvencySnapshot>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic6611ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AttestId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly attestId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -71,33 +82,33 @@ export namespace AttestationRecord {
     /**
      *   property status: active
      *
-     *   display name: 'InclusionProof'
+     *   display name: 'MappingRelation'
      */
-    readonly inclusionProof: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MerkleRoot'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly merkleRoot: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PublishedAt'
+     *   display name: 'TargetConceptCode'
      */
-    readonly publishedAt: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SnapshotId'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly snapshotId: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,44 +121,38 @@ export namespace AttestationRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VaultId'
-     */
-    readonly vaultId: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<AttestationRecord, AttestationRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic6611CrosswalkEdge, Isic6611CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AttestationRecord.Props = keyof AttestationRecord.Props,
-  > = $Osdk.Instance<AttestationRecord, OPTIONS, K>;
+    K extends keyof Isic6611CrosswalkEdge.Props = keyof Isic6611CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic6611CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AttestationRecord.Props = keyof AttestationRecord.Props,
+    K extends keyof Isic6611CrosswalkEdge.Props = keyof Isic6611CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface AttestationRecord extends $ObjectTypeDefinition {
+export interface Isic6611CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'AttestationRecord';
-  primaryKeyApiName: 'attestId';
+  apiName: 'Isic6611CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: AttestationRecord.ObjectSet;
-    props: AttestationRecord.Props;
-    linksType: AttestationRecord.Links;
-    strictProps: AttestationRecord.StrictProps;
-    requiredProps: 'attestId';
-    apiName: 'AttestationRecord';
-    description: 'Merkle-sum proof-of-reserve and proof-of-liability record with user inclusion proofs judged by the solvency kernel.';
-    displayName: 'Attestation Record';
+    objectSet: Isic6611CrosswalkEdge.ObjectSet;
+    props: Isic6611CrosswalkEdge.Props;
+    linksType: Isic6611CrosswalkEdge.Links;
+    strictProps: Isic6611CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic6611CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-6611 concepts to external registries.';
+    displayName: 'ISIC-6611 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,31 +160,42 @@ export interface AttestationRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      custodyVaults: $ObjectMetadata.Link<CustodyVault, false>;
-      solvencySnapshots: $ObjectMetadata.Link<SolvencySnapshot, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic6611ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'attestId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AttestId'
+       *   display name: 'CanonicalTargetId'
        */
-      attestId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -201,33 +217,33 @@ export interface AttestationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InclusionProof'
+       *   display name: 'MappingRelation'
        */
-      inclusionProof: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MerkleRoot'
+       *   display name: 'RepositoryAnchorId'
        */
-      merkleRoot: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PublishedAt'
+       *   display name: 'TargetConceptCode'
        */
-      publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SnapshotId'
+       *   display name: 'TargetSchemeCode'
        */
-      snapshotId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,28 +256,22 @@ export interface AttestationRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VaultId'
-       */
-      vaultId: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.AttestationRecord';
+    rid: 'ri.Isic6611CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'attestId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const AttestationRecord = {
+export const Isic6611CrosswalkEdge = {
   type: 'object',
-  apiName: 'AttestationRecord',
+  apiName: 'Isic6611CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'attestId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.AttestationRecord',
+    rid: 'ri.Isic6611CrosswalkEdge',
   },
-} satisfies AttestationRecord & { internalDoNotUseMetadata: { rid: string } } as AttestationRecord;
+} satisfies Isic6611CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic6611CrosswalkEdge;

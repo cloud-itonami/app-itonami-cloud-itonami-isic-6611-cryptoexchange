@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SolvencySnapshot } from './SolvencySnapshot.js';
-import type { AttestationRecord } from './AttestationRecord.js';
+import type { Isic6611SchemeEntry } from './Isic6611SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CustodyVault {
+export namespace Isic6611Receipt {
   export type PropertyKeys =
-    | 'assetCode'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isFullReserve'
-    | 'lastAuditAt'
-    | 'totalHeld'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'vaultId';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly attestationRecords: AttestationRecord.ObjectSet;
-    readonly solvencySnapshots: SolvencySnapshot.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic6611SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssetCode'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assetCode: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,21 +70,39 @@ export namespace CustodyVault {
     /**
      *   property status: active
      *
-     *   display name: 'IsFullReserve'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isFullReserve: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastAuditAt'
+     *   display name: 'ReceiptId'
      */
-    readonly lastAuditAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'TotalHeld'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly totalHeld: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -99,41 +118,41 @@ export namespace CustodyVault {
     /**
      *   property status: active
      *
-     *   display name: 'VaultId'
+     *   display name: 'VerifiedAt'
      */
-    readonly vaultId: $PropType['string'];
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CustodyVault, CustodyVault.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic6611Receipt, Isic6611Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CustodyVault.Props = keyof CustodyVault.Props,
-  > = $Osdk.Instance<CustodyVault, OPTIONS, K>;
+    K extends keyof Isic6611Receipt.Props = keyof Isic6611Receipt.Props,
+  > = $Osdk.Instance<Isic6611Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CustodyVault.Props = keyof CustodyVault.Props,
+    K extends keyof Isic6611Receipt.Props = keyof Isic6611Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CustodyVault extends $ObjectTypeDefinition {
+export interface Isic6611Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CustodyVault';
-  primaryKeyApiName: 'vaultId';
+  apiName: 'Isic6611Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CustodyVault.ObjectSet;
-    props: CustodyVault.Props;
-    linksType: CustodyVault.Links;
-    strictProps: CustodyVault.StrictProps;
-    requiredProps: 'vaultId';
-    apiName: 'CustodyVault';
-    description: 'Full-reserve custody vault holding customer assets with dual-control adjustments and fail-closed safety kernel enforcement.';
-    displayName: 'Custody Vault';
+    objectSet: Isic6611Receipt.ObjectSet;
+    props: Isic6611Receipt.Props;
+    linksType: Isic6611Receipt.Links;
+    strictProps: Isic6611Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic6611Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-6611.';
+    displayName: 'ISIC-6611 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -141,25 +160,24 @@ export interface CustodyVault extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      attestationRecords: $ObjectMetadata.Link<AttestationRecord, true>;
-      solvencySnapshots: $ObjectMetadata.Link<SolvencySnapshot, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic6611SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'vaultId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssetCode'
+       *   display name: 'CanonicalTargetId'
        */
-      assetCode: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -187,21 +205,39 @@ export interface CustodyVault extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsFullReserve'
+       *   display name: 'OntologyVerificationState'
        */
-      isFullReserve: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastAuditAt'
+       *   display name: 'ReceiptId'
        */
-      lastAuditAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalHeld'
+       *   display name: 'RepositoryAnchorId'
        */
-      totalHeld: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,25 +253,25 @@ export interface CustodyVault extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VaultId'
+       *   display name: 'VerifiedAt'
        */
-      vaultId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.CustodyVault';
+    rid: 'ri.Isic6611Receipt';
     status: 'ACTIVE';
-    titleProperty: 'vaultId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CustodyVault = {
+export const Isic6611Receipt = {
   type: 'object',
-  apiName: 'CustodyVault',
+  apiName: 'Isic6611Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'vaultId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CustodyVault',
+    rid: 'ri.Isic6611Receipt',
   },
-} satisfies CustodyVault & { internalDoNotUseMetadata: { rid: string } } as CustodyVault;
+} satisfies Isic6611Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic6611Receipt;

@@ -1,22 +1,16 @@
-export {
-  appendLedgerEntry,
-  auditCustodyVault,
-  evaluateSolvencyKernel,
-  publishAttestation,
-  transitionGovernancePhase,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AttestationRecord,
-  CustodyVault,
-  GovernancePhase,
-  LedgerEntry,
-  OrderBook,
-  SolvencySnapshot,
+  RepositoryAnchor,
+  Isic6611ConceptNode,
+  Isic6611CrosswalkEdge,
+  Isic6611Receipt,
+  Isic6611SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
